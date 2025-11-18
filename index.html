@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baixe o Guia: IA no Google Workspace | Xertica.ai</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0F172A',
+                            blue: '#00BEFF',
+                            green: '#C0FF7D',
+                            pink: '#FF89FF',
+                            slate: '#1E293B',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Material Symbols -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+    <style>
+        /* --- FUNDO GERAL --- */
+        body {
+            background-color: #0F172A;
+            background-image: url('https://i.imgur.com/dULOC88.png');
+            background-size: cover;
+            background-position: top center;
+            background-attachment: fixed;
+            color: #e2e8f0;
+        }
+
+        /* Gradiente de Texto */
+        .text-gradient {
+            background: linear-gradient(90deg, #00BEFF, #C0FF7D);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- MOCKUP DO LIVRO --- */
+        .book-container { perspective: 1000px; }
+        .book {
+            width: 220px; height: 320px; position: relative;
+            transform-style: preserve-3d; transform: rotateY(-25deg) rotateX(5deg);
+            transition: transform 0.5s ease; box-shadow: 20px 20px 30px rgba(0,0,0,0.5);
+        }
+        .book:hover { transform: rotateY(-15deg) rotateX(0deg) translateY(-10px); }
+        .book-cover {
+            position: absolute; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+            border-radius: 4px 8px 8px 4px; display: flex; flex-direction: column;
+            justify-content: space-between; padding: 20px; border: 1px solid rgba(255,255,255,0.1); z-index: 2;
+        }
+        .book-spine {
+            position: absolute; width: 40px; height: 100%; background: #0c1220;
+            transform: rotateY(90deg) translateZ(-20px); border-radius: 4px 0 0 4px; z-index: 1;
+        }
+        
+        /* --- CARD GLASSMORPHISM --- */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.8); 
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-height: 600px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* --- OVERRIDES AGRESSIVOS DO FRESHWORKS --- */
+        .fserv-container, 
+        form, 
+        .fserv-form {
+            background-color: transparent !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        .fserv-label, 
+        label {
+            color: #e2e8f0 !important; 
+            font-family: 'Roboto', sans-serif !important;
+            font-size: 0.9rem !important;
+            font-weight: 500 !important;
+            margin-bottom: 0.5rem !important;
+            display: block !important;
+        }
+
+        .fserv-input-text, 
+        .fserv-select, 
+        input[type="text"], 
+        input[type="email"], 
+        select, 
+        textarea {
+            background-color: rgba(15, 23, 42, 0.6) !important; 
+            border: 1px solid #475569 !important;
+            color: #ffffff !important;
+            border-radius: 0.5rem !important;
+            padding: 0.75rem 1rem !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            outline: none !important;
+            font-family: 'Roboto', sans-serif !important;
+            height: auto !important;
+            box-shadow: none !important;
+        }
+
+        input[type="checkbox"] {
+            accent-color: #00BEFF !important;
+            width: 16px !important;
+            height: 16px !important;
+        }
+        
+        .fserv-field input[type="checkbox"] + label,
+        .fserv-field input[type="checkbox"] ~ span,
+        .fserv-field label span {
+            color: #cbd5e1 !important;
+            font-size: 0.85rem !important;
+            font-weight: 400 !important;
+        }
+
+        .fserv-input-text:focus, 
+        input:focus, 
+        select:focus {
+            border-color: #00BEFF !important;
+            box-shadow: 0 0 0 2px rgba(0, 190, 255, 0.3) !important;
+        }
+
+        .fserv-button-submit, 
+        button[type="submit"] {
+            background: linear-gradient(90deg, #00BEFF, #C0FF7D) !important;
+            color: #0F172A !important;
+            font-family: 'Poppins', sans-serif !important;
+            font-weight: 700 !important;
+            text-transform: uppercase !important;
+            border: none !important;
+            border-radius: 0.5rem !important;
+            cursor: pointer !important;
+            padding: 1rem !important;
+            width: 100% !important;
+            margin-top: 1.5rem !important;
+            margin-bottom: 1rem !important; 
+            height: auto !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+            transition: transform 0.2s ease !important;
+        }
+        
+        .fserv-button-submit:hover, 
+        button[type="submit"]:hover {
+            transform: translateY(-2px) !important;
+            filter: brightness(1.1) !important;
+            box-shadow: 0 10px 15px -3px rgba(0, 190, 255, 0.4) !important;
+        }
+
+        .fserv-field {
+            margin-bottom: 1.2rem !important;
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+        }
+
+        .fserv-branding, 
+        .fserv-copyright,
+        a[href*="freshworks"] {
+            display: none !important;
+        }
+        
+        .fserv-error-message {
+            color: #ef4444 !important; 
+            font-size: 0.8rem !important;
+            margin-top: 0.2rem !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="w-full py-6">
+        <!-- AQUI: Ajuste do container para não colar nas bordas -->
+        <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 flex justify-center md:justify-start">
+            <img src="https://storage.googleapis.com/etp-bucket/Logos%20Xertica.ai%20%28.png%29/xertica.ai/Copy%20of%20Logo_XERTICA_white.png" alt="Xertica.ai" class="h-8 md:h-10">
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex items-center py-8 md:py-16">
+        <!-- AQUI: Ajuste do container principal para centralizar melhor -->
+        <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 w-full">
+            
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-20">
+                
+                <!-- Coluna da Esquerda: Copy + Mockup -->
+                <div class="w-full lg:w-1/2 space-y-8 text-center lg:text-left">
+                    
+                    <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-brand-green/30 bg-brand-green/10 text-brand-green text-sm font-bold font-display animate-pulse">
+                        <span class="material-symbols-outlined text-sm">verified_user</span>
+                        Human Approved & Enterprise Ready
+                    </div>
+
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold font-display leading-tight text-white">
+                        Guia de IA no <br>
+                        <span class="text-gradient">Google Workspace</span>
+                    </h1>
+
+                    <p class="text-lg text-slate-300 font-light leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Descubra como transformar o Docs, Sheets e Gmail em super assistentes. Um playbook completo sobre automação, criação de conteúdo e, principalmente, <strong>segurança de dados</strong>.
+                    </p>
+
+                    <!-- Mockup Visual do Guia -->
+                    <div class="book-container flex justify-center lg:justify-start py-8">
+                        <div class="book">
+                            <div class="book-spine"></div>
+                            <div class="book-cover border-l-4 border-l-brand-blue relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-32 h-32 bg-brand-blue/20 blur-3xl rounded-full pointer-events-none"></div>
+                                <div class="absolute bottom-0 left-0 w-32 h-32 bg-brand-green/20 blur-3xl rounded-full pointer-events-none"></div>
+                                <div class="mt-4">
+                                    <div class="w-8 h-8 mb-4">
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Google_Chrome_icon_%28February_2022%29.svg/800px-Google_Chrome_icon_%28February_2022%29.svg.png" alt="Logo" class="opacity-80 grayscale brightness-200 w-6">
+                                    </div>
+                                    <h3 class="text-white font-display font-bold text-2xl leading-tight">Guia para usar <br><span class="text-brand-blue">IA no Trabalho</span></h3>
+                                </div>
+                                <div class="mb-2">
+                                    <p class="text-xs text-slate-400 uppercase tracking-wider">Whitepaper 2025</p>
+                                    <div class="w-12 h-1 bg-gradient-to-r from-brand-blue to-brand-green mt-2 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-3 text-slate-300 text-left inline-block">
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-brand-green">check_circle</span><span>Prompt Engineering para executivos</span></li>
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-brand-green">check_circle</span><span>Privacidade de dados (Seus dados não treinam a IA)</span></li>
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-brand-green">check_circle</span><span>Use cases reais para RH, Vendas e Marketing</span></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna da Direita: Formulário FRESHWORKS -->
+                <div class="w-full lg:w-5/12">
+                    
+                    <!-- Borda Gradiente Externa -->
+                    <div class="p-[1px] rounded-2xl bg-gradient-to-br from-brand-blue via-brand-slate to-brand-green shadow-2xl shadow-brand-blue/10">
+                        
+                        <!-- Card Glass -->
+                        <div class="glass-card rounded-2xl p-8 relative overflow-hidden">
+                            
+                            <!-- Glow decorativo sutil -->
+                            <div class="absolute top-[-50px] right-[-50px] w-32 h-32 bg-brand-pink/20 blur-[60px] rounded-full pointer-events-none"></div>
+
+                            <div class="relative z-10 mb-4 text-center lg:text-left">
+                                <h2 class="text-2xl font-bold font-display text-white mb-2">Baixar Gratuitamente</h2>
+                                <p class="text-slate-400 text-sm">Preencha para receber o PDF no seu e-mail.</p>
+                            </div>
+
+                            <!-- Área do Script do Formulário -->
+                            <div id="form-wrapper" class="relative z-10 w-full pb-4"> 
+                                <script src='https://xerticabrasil.myfreshworks.com/crm/sales/web_forms/51b761f1554ea4fc376f5bf6005e734e22345f67cd3b9cc3f425e7070a83a8ed/form.js' crossorigin='anonymous' id='fs_51b761f1554ea4fc376f5bf6005e734e22345f67cd3b9cc3f425e7070a83a8ed'></script>
+                            </div>
+
+                            <p class="text-center text-xs text-slate-500 mt-2 relative z-10 flex items-center justify-center gap-1">
+                                <span class="material-symbols-outlined text-xs">lock</span>
+                                Seus dados estão seguros.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </main>
+
+    <!-- Section: O que você vai aprender -->
+    <section class="py-16 bg-black/20 border-t border-slate-800/50 backdrop-blur-sm">
+        <!-- AQUI: Ajuste do container da seção -->
+        <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold font-display text-white mb-4">Por que ler este material?</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">O Google Workspace com Gemini não é apenas sobre escrever e-mails mais rápido. É sobre redefinir processos.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="p-6 rounded-xl bg-slate-800/30 border border-slate-700 hover:border-brand-blue transition group">
+                    <div class="w-12 h-12 rounded-lg bg-brand-blue/10 flex items-center justify-center mb-4 group-hover:bg-brand-blue/20 transition">
+                        <span class="material-symbols-outlined text-brand-blue text-3xl">rocket_launch</span>
+                    </div>
+                    <h3 class="text-xl font-display font-bold text-white mb-2">Produtividade Exponencial</h3>
+                    <p class="text-slate-400 text-sm">Casos de uso reais para reduzir em até 90% o tempo de criação de planilhas e apresentações.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-6 rounded-xl bg-slate-800/30 border border-slate-700 hover:border-brand-pink transition group">
+                    <div class="w-12 h-12 rounded-lg bg-brand-pink/10 flex items-center justify-center mb-4 group-hover:bg-brand-pink/20 transition">
+                        <span class="material-symbols-outlined text-brand-pink text-3xl">neurology</span>
+                    </div>
+                    <h3 class="text-xl font-display font-bold text-white mb-2">Deep Research</h3>
+                    <p class="text-slate-400 text-sm">Como usar o NotebookLM para transformar PDFs complexos em áudios e insights instantâneos.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-6 rounded-xl bg-slate-800/30 border border-slate-700 hover:border-brand-green transition group">
+                    <div class="w-12 h-12 rounded-lg bg-brand-green/10 flex items-center justify-center mb-4 group-hover:bg-brand-green/20 transition">
+                        <span class="material-symbols-outlined text-brand-green text-3xl">security</span>
+                    </div>
+                    <h3 class="text-xl font-display font-bold text-white mb-2">Segurança Enterprise</h3>
+                    <p class="text-slate-400 text-sm">Entenda como seus dados permanecem isolados e não são usados para treinar modelos públicos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-slate-800/50 text-center bg-black/40">
+        <div class="max-w-7xl mx-auto px-6">
+            <p class="text-slate-500 text-sm">© 2025 Xertica.ai. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT DE FORÇA BRUTA PARA CORRIGIR O FORMULÁRIO -->
+    <script>
+        // Observa o DOM para aplicar estilos assim que o formulário carregar
+        const observer = new MutationObserver(function(mutations) {
+            // Seleciona todos os elementos do form e força estilos
+            const containers = document.querySelectorAll('.fserv-container, form, .fserv-form');
+            containers.forEach(el => {
+                el.style.setProperty('background-color', 'transparent', 'important');
+                el.style.setProperty('background', 'transparent', 'important');
+                el.style.setProperty('border', 'none', 'important');
+            });
+
+            const labels = document.querySelectorAll('label, .fserv-label');
+            labels.forEach(el => {
+                el.style.setProperty('color', '#cbd5e1', 'important');
+            });
+
+            const inputs = document.querySelectorAll('input[type="text"], input[type="email"], select, textarea');
+            inputs.forEach(el => {
+                el.style.setProperty('background-color', 'rgba(15, 23, 42, 0.6)', 'important');
+                el.style.setProperty('color', '#ffffff', 'important');
+                el.style.setProperty('border', '1px solid #475569', 'important');
+            });
+
+            const button = document.querySelector('button[type="submit"], .fserv-button-submit');
+            if(button) {
+                button.style.setProperty('background', 'linear-gradient(90deg, #00BEFF, #C0FF7D)', 'important');
+                button.style.setProperty('color', '#0F172A', 'important');
+                button.style.setProperty('font-weight', '700', 'important');
+                button.style.setProperty('margin-bottom', '10px', 'important');
+            }
+        });
+
+        // Inicia o observador no wrapper do formulário
+        const formWrapper = document.getElementById('form-wrapper');
+        if(formWrapper) {
+            observer.observe(formWrapper, { childList: true, subtree: true });
+        }
+    </script>
+
+</body>
+</html>
